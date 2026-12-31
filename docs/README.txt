@@ -1,5 +1,5 @@
 Agii's Browser Menu 1.0
-A GTA VI mod menu on your phone, computer or Flipper Zero.
+A GTA VI mod menu on your phone or computer, and on a Flipper Zero if you have one.
 Story mode only.
 
 Mods can fail or crash the game. Make a new save first.
@@ -24,7 +24,9 @@ PLAY
   Cheats: off until you turn them on in Settings.
 
 FLIPPER ZERO (optional)
-  1. Official firmware 1.5.1: use Flipper\Official\agii_live.fap. Momentum mntm-012: use Flipper\Momentum\agii_live.fap.
+  Not needed. No Flipper? Skip this and ignore the "Flipper (optional)" folder. Everything else works without it.
+  1. Official firmware 1.5.1: use agii_live.fap from "Flipper (optional)\Official".
+     Momentum mntm-012: use the one from "Flipper (optional)\Momentum".
      Copy it to SD Card/apps/Tools with qFlipper, then close qFlipper.
   2. Open Apps > Tools > ViceLink Pocket on the Flipper and connect the USB cable. ViceLink shows when it is connected.
   Left and right change channel. Hold OK for quick actions: they need "Use cheats" in Settings. Hold Back to exit.

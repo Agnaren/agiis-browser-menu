@@ -3,7 +3,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/version-1.0-ff5aa8?style=for-the-badge&labelColor=160d2f" alt="Version 1.0">
   <img src="https://img.shields.io/badge/GTA_VI-story_mode-3fe0e8?style=for-the-badge&labelColor=160d2f" alt="GTA VI story mode">
-  <img src="https://img.shields.io/badge/Flipper_Zero-supported-ff8e1a?style=for-the-badge&labelColor=160d2f" alt="Flipper Zero supported">
+  <img src="https://img.shields.io/badge/Flipper_Zero-optional-ff8e1a?style=for-the-badge&labelColor=160d2f" alt="Flipper Zero optional">
   <img src="https://img.shields.io/badge/Windows-10_%7C_11-9a6bff?style=for-the-badge&labelColor=160d2f" alt="Windows 10 and 11">
 </p>
 
@@ -16,7 +16,7 @@
   <a href="../../issues/new/choose">Report a problem</a>
 </p>
 
-<p align="center">Control your car, your player and the world while you play.<br>Open the menu on a phone, tablet or PC, or plug in a Flipper Zero. Nothing to install on your phone.</p>
+<p align="center">Control your car, your player and the world while you play.<br>Open the menu on a phone, tablet or PC. Nothing to install on your phone. A Flipper Zero is optional.</p>
 
 <p align="center"><img src="docs/overview.webp" alt="The menu on a PC and a phone, next to ViceLink Pocket on a Flipper Zero"></p>
 
@@ -37,6 +37,8 @@ Planes, helicopters, boats and motorbikes get their own controls. Everything bey
 <p align="center"><img src="docs/garage.webp" alt="The garage on a PC"></p>
 
 ## ViceLink Pocket
+
+**Optional.** You don't need a Flipper Zero: the mod and the browser menu work fully without one.
 
 <p align="center"><img src="docs/flipper.webp" alt="The dashboard of ViceLink Pocket on a Flipper Zero"></p>
 
@@ -59,8 +61,8 @@ The screen stays lit while the app is open.
 
 | Your firmware | Use the file in | Status |
 |---|---|---|
-| **Official** 1.5.1 | `Flipper/Official` | Built and checked for this version, not tried on a device yet |
-| **Momentum** `mntm-012` | `Flipper/Momentum` | Used in the game |
+| **Official** 1.5.1 | `Flipper (optional)/Official` | Built and checked for this version, not tried on a device yet |
+| **Momentum** `mntm-012` | `Flipper (optional)/Momentum` | Used in the game |
 
 If the Flipper says the app is outdated or doesn't match the firmware, you have the other file or another firmware version. For other firmware, [build it](flipper/README.md) with that firmware's SDK.
 
@@ -80,7 +82,7 @@ Press **L** to follow every command as it happens. Each line shows whether it ca
 
 ## Install
 
-Start with the PC. The Flipper is optional and connects through it.
+Everything is in one zip. The PC part is all you need.
 
 ### PC
 
@@ -94,11 +96,13 @@ Start with the PC. The Flipper is optional and connects through it.
 
 Windows may warn about an unknown publisher, because the program isn't signed.
 
-### Flipper Zero
+### Flipper Zero (optional)
 
-**You need** the PC part above, an SD card in the Flipper, a USB **data** cable and [qFlipper](https://flipperzero.one/update).
+**No Flipper? Skip this part** and ignore the `Flipper (optional)` folder. Nothing in the menu needs it.
 
-1. Pick the file for [your firmware](#vicelink-pocket): `Flipper/Official/agii_live.fap` or `Flipper/Momentum/agii_live.fap`. Both are in the zip.
+**If you have one, you need** the PC part above, an SD card in the Flipper, a USB **data** cable and [qFlipper](https://flipperzero.one/update).
+
+1. Pick the file for [your firmware](#vicelink-pocket): `agii_live.fap` from `Flipper (optional)/Official` or `Flipper (optional)/Momentum`.
 2. Connect the Flipper and copy the file to `SD Card/apps/Tools` with qFlipper.
 3. Close qFlipper. It can't share the USB connection with the app.
 4. Open ViceLink on the PC.
