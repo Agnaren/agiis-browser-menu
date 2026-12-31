@@ -6,6 +6,7 @@ warnings.simplefilter('ignore', DeprecationWarning)
 bridge, mod = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
 if len(sys.argv) < 4:  # two independent parts, side by side: each has its own folder, ports and shared memory
     parts = [subprocess.Popen([sys.executable, __file__, str(bridge), str(mod), p], stdout=subprocess.PIPE, text=True, encoding='utf-8', errors='replace') for p in ('car', 'friends', 'story')]
+    parts.append(subprocess.Popen([str(bridge / 'Release/pocket_test.exe')], stdout=subprocess.PIPE, text=True))
     for p in parts: print(p.communicate()[0], end='')
     sys.exit(max(p.returncode for p in parts))
 import os
@@ -135,6 +136,10 @@ try:
         check('T switches to Tailscale and the links follow', s.until(lambda x: x['address'] == '100.64.1.2') and 'tailscale=1' in ini.read_text())
         exe.key('t', 'QR code uses port forwarding')
         check('and back again', s.until(lambda x: x['address'] == 'home.example') and 'tailscale=0' in ini.read_text())
+        exe.key('t', 'QR code uses Tailscale'); exe.key('i', 'off, home Wi-Fi only')
+        exe.key('i', 'QR code uses Tailscale'); check('internet off and on keeps Tailscale', 'tailscale=1' in ini.read_text())
+        exe.key('t', 'QR code uses port forwarding'); exe.key('i', 'off, home Wi-Fi only')
+        exe.key('i', 'QR code uses port forwarding'); check('and keeps port forwarding', 'tailscale=0' in ini.read_text())
         ini.write_text(ini.read_text().replace('home.example', '100.83.1.1')); exe.stop(); exe = Exe()
         exe.until('QR code uses Tailscale'); after = ini.read_text()
         check('an old Tailscale address in the settings becomes the switch', 'publicAddress' not in after and 'tailscale=1' in after)

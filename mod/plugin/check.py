@@ -11,7 +11,7 @@ OP = {n: i for i, n in enumerate(re.findall(r'\bOP_[A-Z_]+\b', re.sub(r'//.*', '
 CAR = ['PLAYER_PED_ID=7', 'IS_PED_IN_ANY_VEHICLE=1', 'GET_VEHICLE_PED_IS_USING=42', 'DOES_ENTITY_EXIST=1', 'GET_NUM_UNLOCKED_RADIO_STATIONS=3',
        'GET_RADIO_STATION_NAME=555', 'GET_VEHICLE_DOOR_LOCK_STATUS=1', 'GET_VEHICLE_ENGINE_HEALTH=1.0', 'GET_VEHICLE_BODY_HEALTH=1.0', '0xB0FD0B996326BA85=2']
 
-def sim(script='', steps='', results=(), settings='', asi='CarLinkTest', look='', fake=''):
+def sim(script='', steps='', results=(), settings='', asi='CarLinkTest', look='', fake='', body=''):
     """steps: letters press a key (2 ticks), a number waits that many ticks."""
     with tempfile.TemporaryDirectory(prefix='cl_') as d:
         shutil.copy(build / f'Release/{asi}.asi', Path(d) / f'{asi}.asi')
@@ -24,7 +24,7 @@ def sim(script='', steps='', results=(), settings='', asi='CarLinkTest', look=''
         for r in given.values(): args += ['--result', r]
         args += ['--ticks', '5']
         for s in re.findall(r'\d+|[A-Z]', steps): args += ['--ticks', s] if s.isdigit() else ['--key', s, '--ticks', '2']
-        env = {**os.environ, 'CARLINK_SCRIPT': ''.join(f'{OP.get(o, o)} {i} {v};' for o, i, v in script), 'CARLINK_LOOK': look, 'CARLINK_FAKE': fake}
+        env = {**os.environ, 'CARLINK_SCRIPT': ''.join(f'{OP.get(o, o)} {i} {v};' for o, i, v in script), 'CARLINK_LOOK': look, 'CARLINK_FAKE': fake, 'CARLINK_BODY': body}
         r = subprocess.run([str(build / 'vhsim/vhsim.exe'), str(Path(d) / f'{asi}.asi'), *args], capture_output=True, text=True, errors='replace', timeout=100, env=env)
         assert r.returncode == 0, r.stdout[-500:] + r.stderr
         return r.stdout, ini.read_text() if ini.exists() else ''
@@ -120,6 +120,9 @@ def manual_lamps_and_hazards():
     return all('INDICATOR_LIGHTS(42, 0, %d, 1)'%side in first and 'INDICATOR_LIGHTS(42, 0, %d, 0)'%side not in first for side in (0,1)) \
         and '88638E3B8C6873BA(42, 0, 1)' in first and 'signal3 lights1 high0' in first and first.count('SET_VEHICLE_LIGHTS(42, 0, 2)')>30 \
         and 'signal0 lights0 high0' in off and 'SET_VEHICLE_LIGHTS(42, 0, 1)' in off and 'SET_VEHICLE_LIGHTS(42, 0, 0)' in off
+def lights_stay_while_phone_sleeps():
+    lamp = lambda keys: re.findall(r'lights(\d) high(\d)', sim([('OP_LIGHTS', 0, 1), ('OP_HIGHBEAM', 0, 1)], keys)[0])[-1]
+    return lamp('PNN10P100S') == ('1', '1') and lamp('PNN10P260S') == ('0', '0')  # phone asleep; ViceLink closed
 def seasonal_weather_and_rain():
     def sample(name,rain,weather,detail):
         code=0
@@ -325,6 +328,18 @@ def falling_gives_health_back():
     order = [t.find(x) for x in ('ENTITY_INVINCIBLE(7, 0, 1)', 'TASK_KNOCKED_OUT(7, 0, 0, 0)', 'CLEAR_PED_TASKS(7,')]
     return -1 not in order and order == sorted(order) and 'the player fell over' in t and re.findall(r'ENTITY_INVINCIBLE\(7, 0, (\d)\)', t)[-1] == '0' \
         and result(weak, 2) == 'refused' and result(firm, 3) == 'refused' and 'KNOCKED_OUT' not in weak + firm
+def falls_never_cost_health():
+    def fall(body, what='tFall'):
+        out, _ = sim([ON, do(what)], 'NN330', results=[*FOOT, 'GET_ENTITY_HEALTH=200'], body=body)
+        return re.findall(r'body health set to (\d+)', out), re.findall(r'ENTITY_INVINCIBLE\(7, 0, (\d)\)', out)[-1]
+    want = {('0 100 10', 'tFall'): ['200'], ('0 1000 36', 'tFall'): ['200'], ('0 100 10 1000 36', 'tFall'): ['200', '200'], ('0 2600 36', 'tFall'): ['200'],
+            ('4800 4500 36', 'tClumsy'): ['200'],  # Clumsy waits longer for someone who is still down
+            ('0 300 250 1000 36', 'tFall'): ['250'],  # healed meanwhile
+            ('0 5000 90', 'tFall'): []}  # hurt by something else, later
+    got = {k: fall(*k) for k in want}
+    wrong = {k: got[k] for k in want if got[k] != (want[k], '0')}
+    if wrong: print('   ', wrong)
+    return not wrong
 def throws_are_held_and_safe():
     out, _ = sim([ON, do('pGod', 1), do('tThrow', 2)], 'NNN250', results=[*FOOT, 'GET_ENTITY_HEALTH=150'])
     t = after(out, 'send 3')

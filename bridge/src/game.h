@@ -163,8 +163,9 @@ public:
     // "S" slot|group|name and "P" part|name lines, from parts.txt inside the exe. `text` must stay.
     void names(std::string_view text) {
         while (!text.empty()) {
-            const std::string_view l = text.substr(0, text.find('\n'));
+            std::string_view l = text.substr(0, text.find('\n'));
             text.remove_prefix(std::min(text.size(), l.size() + 1));
+            if (l.ends_with('\r')) l.remove_suffix(1);  // built from a copy with Windows line endings
             uint32_t id = 0;
             if (l.size() < 10 || std::from_chars(l.data() + 1, l.data() + 9, id, 16).ec != std::errc{}) continue;
             if (l[0] == 'P') partNames_[id] = l.substr(9);

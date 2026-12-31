@@ -1,5 +1,8 @@
 #pragma once
 #include <setupapi.h>
+#include <atomic>
+#include <memory>
+#include <thread>
 #include "../../shared/pocket.h"
 namespace pocket {
 using namespace carlink;
@@ -55,6 +58,11 @@ template<class G> uint8_t act(G& game,const State& s,const PocketRequest& r){
     auto result=game.send(op,index,float(value),true);
     return uint8_t(result==Game::DONE?PK_OK:result==Game::REFUSED||result==Game::INVALID?PK_DENIED:PK_WAIT);
 }
+inline void blocked(const PocketRequest& r,uint8_t result){
+    const char* reason=result==PK_OFF?"Use cheats is off":result==PK_CAR?"enter a vehicle first":
+        result==PK_NO_RADIO?"no stations":result==PK_WAIT?"game busy or offline":"action refused";
+    menu_trace::write("[Flipper] BLOCKED seq=%u action=%u %s",unsigned(r.seq),unsigned(r.action),reason);
+}
 template<size_t N>void label(char (&out)[N],const std::string& name){
     size_t i=0;
     for(unsigned char c:name)if(i+1<N && c>=32 && c<127)out[i++]=char(c);
@@ -105,15 +113,11 @@ std::vector<int> ports(){
     SetupDiDestroyDeviceInfoList(dev);
     return out;
 }
-void session(Game& game,HANDLE h,int port){
-    DCB d{};d.DCBlength=sizeof(d);
-    if(!GetCommState(h,&d))return;
-    d.BaudRate=115200;d.ByteSize=8;d.Parity=NOPARITY;d.StopBits=ONESTOPBIT;
-    d.fBinary=1;d.fParity=0;d.fDtrControl=DTR_CONTROL_ENABLE;d.fRtsControl=RTS_CONTROL_ENABLE;
-    d.fOutxCtsFlow=d.fOutxDsrFlow=d.fDsrSensitivity=d.fOutX=d.fInX=d.fNull=d.fAbortOnError=0;
-    COMMTIMEOUTS timeouts{15,0,120,0,250};
-    if(!SetCommTimeouts(h,&timeouts)||!SetCommState(h,&d))return;
-    PocketRequest req{};uint8_t last=0,result=0;
+// Answers the Flipper until it goes quiet. An action runs beside this loop: a spawn can take seconds, and the
+// Flipper takes 1.8 s of silence for a lost connection. Until the action is done its answer is result 0.
+template<class G> void talk(G& game,HANDLE h,int port){
+    PocketRequest req{};uint8_t last=0,result=0,jobSeq=0;
+    std::shared_ptr<std::atomic<uint8_t>> job; // null: no action is running
     uint64_t seen=GetTickCount64();bool ready=false,extended=false;
     while(GetTickCount64()-seen<2200){
         uint8_t buf[64];DWORD n=0;
@@ -133,14 +137,21 @@ void session(Game& game,HANDLE h,int port){
             if(!req.action && req.value==PK_EXT)extended=true;
             State s{};std::string model,radio;
             bool live=game.pocket(s,model,radio);
+            if(const uint8_t done=job?job->load():uint8_t(0)){
+                if(jobSeq==last)result=done;
+                job.reset();
+            }
             if(req.action && req.seq && req.seq!=last){
-                last=req.seq;result=live?act(game,s,req):uint8_t(PK_WAIT);
-                if(result!=PK_OK){
-                    const char* reason=result==PK_OFF?"Use cheats is off":result==PK_CAR?"enter a vehicle first":
-                        result==PK_NO_RADIO?"no stations":result==PK_WAIT?"game busy or offline":"action refused";
-                    menu_trace::write("[Flipper] BLOCKED seq=%u action=%u %s",unsigned(req.seq),unsigned(req.action),reason);
+                last=req.seq;
+                if(!live||job){result=PK_WAIT;blocked(req,result);} // one at a time
+                else{
+                    result=0;jobSeq=last;job=std::make_shared<std::atomic<uint8_t>>(uint8_t(0));
+                    std::thread([&game,s,req,job]{
+                        const uint8_t r=act(game,s,req);
+                        if(r!=PK_OK)blocked(req,r);
+                        job->store(r);
+                    }).detach();
                 }
-                seen=GetTickCount64();
             }
             PocketFrame f=live?frame(s,model,radio):PocketFrame{};
             if(live && !req.action && req.value>=PK_LABEL && req.value-PK_LABEL<int(s.stationCount)){
@@ -159,6 +170,16 @@ void session(Game& game,HANDLE h,int port){
         }
     }
     if(ready)menu_trace::write("[Flipper] USB disconnected COM%d",port);
+}
+void session(Game& game,HANDLE h,int port){
+    DCB d{};d.DCBlength=sizeof(d);
+    if(!GetCommState(h,&d))return;
+    d.BaudRate=115200;d.ByteSize=8;d.Parity=NOPARITY;d.StopBits=ONESTOPBIT;
+    d.fBinary=1;d.fParity=0;d.fDtrControl=DTR_CONTROL_ENABLE;d.fRtsControl=RTS_CONTROL_ENABLE;
+    d.fOutxCtsFlow=d.fOutxDsrFlow=d.fDsrSensitivity=d.fOutX=d.fInX=d.fNull=d.fAbortOnError=0;
+    COMMTIMEOUTS timeouts{15,0,120,0,250};
+    if(!SetCommTimeouts(h,&timeouts)||!SetCommState(h,&d))return;
+    talk(game,h,port);
 }
 void worker(Game* g,int overridePort){
     for(;;Sleep(950)){

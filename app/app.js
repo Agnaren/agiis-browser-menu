@@ -76,7 +76,7 @@ const LOCAL = {
 };
 
 const BUILD = {
-  about() { return el('p', { className: 'soft', textContent: 'Agii’s Browser Menu · ViceLink 1.0' }); },
+  about() { return el('p', { className: 'soft', textContent: 'Agii’s Browser Menu · ViceLink 1.0.1' }); },
   tile(c) {
     const b = el('button', { className: 'tile' + (c.amber ? ' amber' : '') + (c.wide ? ' wide' : '') }, icon(c.icon), el('span', { textContent: c.label }));
     b.dataset.key = c.key;

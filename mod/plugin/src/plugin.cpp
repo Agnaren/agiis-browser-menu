@@ -766,7 +766,8 @@ void hold(uint64_t t) {
     // Leave untouched cars alone and let temporary effects take priority.
     if(!g_flashUntil && !g_s.show){
         if(manualBeams){
-            if(g_link.phoneThere(t))lightGrace=t+1600;
+            // Switched on, they stay on while the phone sleeps. Switched off, the game gets them back then, or it stays dark at night.
+            if(g_link.phoneThere(t) || (g_s.lights && g_link.bridgeThere(t)))lightGrace=t+1600;
             if(t>=lightGrace){
                 manualBeams=false;
                 g_s.lights=g_s.highbeam=0;

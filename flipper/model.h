@@ -95,6 +95,11 @@ static void receive(State* s,PocketFrame f){
     }
     f.car[10]=0;f.radio[15]=0;
     s->miss=0;s->paired=true;
+    if(s->wait && f.seq==s->serial && !f.result){
+        // ViceLink has it and the game is still busy with it, a spawn for example.
+        if(s->wait<15)s->wait=15;
+        if(!s->notice)note(s,"Working...");
+    }
     if(s->wait && f.seq==s->serial && f.result){
         if(s->tuning && f.result==PK_OK && (f.flags&PK_INSIDE)){
             if(s->target<0 && power==2){

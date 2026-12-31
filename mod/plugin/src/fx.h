@@ -259,11 +259,49 @@ void unsafe() {
     g_safe = {};
 }
 
-// Falling: pushes never tip someone who stands. TASK_KNOCKED_OUT does, at once, but takes their health down to 10: they
-// can't be hurt meanwhile, and it is given back. Clearing the task lets them get up.
-struct { uint64_t until, end; int health; bool fell; Ped who; bool clumsy, released; float priorDrink; uint32_t id; } g_fall{};
+#ifdef CARLINK_TEST  // CARLINK_BODY="lying ms health ms health": how long a knockout keeps the player down, and what the game makes of their health when
+struct { int health, lying; uint64_t from; const char* next; char text[80]; } g_body_{};
+int healthOf(const Ped& p) {
+    int ms = 0, value = 0, used = 0;
+    if (g_body_.from && sscanf_s(g_body_.next, "%d %d%n", &ms, &value, &used) == 2 && now() >= g_body_.from + ms) g_body_.next += used, g_body_.health = value;
+    return g_body_.health ? g_body_.health : ENTITY::GET_ENTITY_HEALTH(p);
+}
+void knocked() {
+    if (!g_body_.from && GetEnvironmentVariableA("CARLINK_BODY", g_body_.text, sizeof g_body_.text)) g_body_.from = now(), g_body_.lying = strtol(g_body_.text, const_cast<char**>(&g_body_.next), 10);
+}
+bool down(const Ped& p) { return PED::IS_PED_RAGDOLL(p) || TASK::IS_PED_GETTING_UP(p) || (g_body_.from && now() < g_body_.from + g_body_.lying); }
+#else
+int healthOf(const Ped& p) { return ENTITY::GET_ENTITY_HEALTH(p); }
+void knocked() {}
+bool down(const Ped& p) { return PED::IS_PED_RAGDOLL(p) || TASK::IS_PED_GETTING_UP(p); }
+#endif
+void setHealth(const Ped& p, int health) {
+    ENTITY::SET_ENTITY_HEALTH(p, health, Entity{}, FALSE, FALSE);
+#ifdef CARLINK_TEST
+    if (g_body_.health) g_body_.health = health;
+    char s[60]; snprintf(s, sizeof s, "body health set to %d", health); logLine(s);
+#endif
+}
+
+// Falling: pushes never tip someone who stands. TASK_KNOCKED_OUT does, at once, but takes their health. Usually it goes
+// down to 10, but a player's log also shows 36 a second later. So until a second after the fall they can't be hurt, and
+// whatever is missing is given back. Clearing the task lets them get up.
+struct { uint64_t until, end; bool fell; Ped who; bool clumsy, released; float priorDrink; uint32_t id; } g_fall{};
 struct RecoveryProbe {Ped p; uint64_t start; uint32_t id; int sample;};
 RecoveryProbe recovery{};
+struct { Ped who; uint64_t until; int health; uint32_t id; } g_keep{};  // the health to give back
+void giveBack() {
+    const int h = healthOf(g_keep.who);
+    if (h >= g_keep.health) { g_keep.health = h; return; }  // healed meanwhile
+    menu_trace::write("id=%u FALL health %d given back to %d", g_keep.id, h, g_keep.health);
+    setHealth(g_keep.who, g_keep.health);
+}
+void keepHealth(uint64_t t, bool falling) {
+    if (!g_keep.until) return;
+    if (t >= g_keep.until || !exists(g_keep.who) || ENTITY::IS_ENTITY_DEAD(g_keep.who) || !same(g_keep.who, me())) { g_keep = {}; return; }
+    if (falling && g_keep.until < t + 1000) g_keep.until = t + 1500, safe(t + 1600, false);
+    giveBack();
+}
 void checkRecovery(uint64_t t){
     auto& r=recovery;
     constexpr unsigned times[]={350,1100,2200,5000,9000};
@@ -304,24 +342,26 @@ bool trip(uint64_t t,uint32_t id,bool clumsy=false) {
     const char* reason=!alive()?"player unavailable":carAround(p).valid()?"in vehicle":g_go.step?"teleport active":g_on[F_STAND]?"Never fall over active":g_fall.end?"fall already active":PED::IS_PED_SWIMMING(p)?"swimming":nullptr;
     if(reason){menu_trace::why(id,reason);menu_trace::write("id=%u trip blocked: %s",id,reason);return false;}
     if(clumsy && (!canRecover(p)||PED::IS_PED_RAGDOLL(p)||TASK::IS_PED_GETTING_UP(p)||g_on[F_FREEZE]))return false;
-    const int health = ENTITY::GET_ENTITY_HEALTH(p);
+    const int health = healthOf(p);
     if (health <= 10) {menu_trace::why(id,"health <= 10"); return false;}
     if(recovery.start)menu_trace::write("id=%u recovery observation superseded by another trip",recovery.id);
     recovery={p,t,id,0};
+    g_keep = {p, t + 2100, g_keep.until && same(g_keep.who, p) ? std::max(g_keep.health, health) : health, id};
     menu_trace::write("id=%u trip requested; health=%d",id,health);
     safe(t + 2200, false);
     PED::SET_PED_CAN_RAGDOLL(p, TRUE);
     const float prior=drinkLevel(p);
     TASK::TASK_KNOCKED_OUT(p, 0, FALSE);
+    knocked();
     if(nativeExists(0x1E908484004ADF5Cull))TASK::_TASK_KNOCKED_OUT_SET_DURATION(p,clumsy?450:700);
-    g_fall = {t + (clumsy?500:750), t + 2100, health, false, p, clumsy, false, prior, id};
+    g_fall = {t + (clumsy?500:750), t + 2100, false, p, clumsy, false, prior, id};
     return true;
 }
 void fallStep(uint64_t t) {
+    keepHealth(t, g_fall.end != 0);
     if (!g_fall.end) return;
     const Ped p = g_fall.who;
     if (!exists(p) || ENTITY::IS_ENTITY_DEAD(p)) { g_fall.end = 0; return; }
-    if (t < g_fall.end && ENTITY::GET_ENTITY_HEALTH(p) <= 10) ENTITY::SET_ENTITY_HEALTH(p, g_fall.health, Entity{}, FALSE, FALSE);
     if (PED::IS_PED_RAGDOLL(p)) g_fall.fell = true;
     if(g_fall.clumsy && !g_on[F_CLUMSY] && canRecover(p)){
         if(!g_fall.released || PED::IS_PED_RAGDOLL(p) || TASK::IS_PED_GETTING_UP(p))releaseFall(p);
@@ -340,7 +380,7 @@ void fallStep(uint64_t t) {
         // Keep ownership only while this trip is still visibly in progress.
         // Give a delayed landing one more chance, without extending protection.
         if(g_fall.clumsy && t<g_fall.end+3000 && same(p,me()) && !carAround(p).valid() &&
-           !PED::IS_PED_SWIMMING(p) && !g_go.step && (PED::IS_PED_RAGDOLL(p)||TASK::IS_PED_GETTING_UP(p))){
+           !PED::IS_PED_SWIMMING(p) && !g_go.step && down(p)){
             if(canRecover(p) && !g_fall.released)releaseFall(p);
             return;
         }
@@ -351,13 +391,13 @@ void fallStep(uint64_t t) {
 void endFall() {
     if (!g_fall.end) return;
     if (exists(g_fall.who) && !ENTITY::IS_ENTITY_DEAD(g_fall.who)) {
-        if (ENTITY::GET_ENTITY_HEALTH(g_fall.who) <= 10) ENTITY::SET_ENTITY_HEALTH(g_fall.who, g_fall.health, Entity{}, FALSE, FALSE);
         if (canRecover(g_fall.who)) {
             if(!g_fall.released && (g_fall.until||PED::IS_PED_RAGDOLL(g_fall.who)))releaseFall(g_fall.who);
             steady(g_fall.who);
         }
+        if (g_keep.until && same(g_keep.who, g_fall.who)) giveBack();
     }
-    g_fall = {};
+    g_fall = {}; g_keep = {};
 }
 
 // A throw is held for a moment: one frame of speed is lost to the walking animation, or on a car that is asleep.

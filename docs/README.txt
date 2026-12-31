@@ -1,4 +1,4 @@
-Agii's Browser Menu 1.0
+Agii's Browser Menu 1.0.1
 A GTA VI mod menu on your phone or computer, and on a Flipper Zero if you have one.
 Story mode only.
 
@@ -110,4 +110,5 @@ IF SOMETHING IS WRONG
 REMOVE
   Close the game and the window. Delete AgiisBrowserMenu.asi and the AgiisBrowserMenu folder from "mods".
 
-Made with ViceHook and code from Kerosene. Licenses: AgiisBrowserMenu\THIRD-PARTY.txt
+Made by Agnar. Free to use, change and share under the MIT License: AgiisBrowserMenu\LICENSE.txt
+Made with ViceHook and code from Kerosene. Their licenses: AgiisBrowserMenu\THIRD-PARTY.txt

@@ -1,5 +1,6 @@
 #pragma once
 #include <deque>
+#include <string_view>
 #include <cctype>
 
 namespace live_log {
@@ -50,6 +51,11 @@ inline std::string origin(const Line& row){
     }
     return row.source=="GAME"?"In-game":"ViceLink";
 }
+inline bool word(const std::string& s,std::string_view w){  // whole words: "SENT" is not in "PRESENT"
+    const auto letter=[&](size_t i){return i<s.size() && std::isalpha(static_cast<unsigned char>(s[i]));};
+    for(size_t i=s.find(w);i!=s.npos;i=s.find(w,i+1))if(!(i && letter(i-1)) && !letter(i+w.size()))return true;
+    return false;
+}
 inline std::string level(std::string s){
     for(char& c:s)c=char(std::toupper(static_cast<unsigned char>(c)));
     if(s.starts_with("SESSION"))return "STATE";
@@ -58,9 +64,9 @@ inline std::string level(std::string s){
     for(auto warn:{"REFUSED","BLOCKED","WARN","UNAVAILABLE","UNCONFIRMED","NOT OBSERVED","DISCONNECTED","TRACKER FULL","CAN'T","UNTRACKED","AMBIGUOUS","NOT READY","SLOTS FULL","NO LONGER EXISTS","NO GAME HEARTBEAT"})
         if(s.find(warn)!=s.npos)return "WARN";
     if(s.find("PENDING")!=s.npos||s.find("QUEUED")!=s.npos)return "WAIT";
-    for(auto ok:{"ACCEPTED","DONE"," VERIFIED","SELECTION HELD"})
-        if(s.find(ok)!=s.npos)return "RESULT";
-    if(s.find("REQUEST")!=s.npos||s.find("SENT")!=s.npos)return "SEND";
+    for(auto ok:{"ACCEPTED","DONE","VERIFIED","SELECTION HELD"})
+        if(word(s,ok))return "RESULT";
+    if(s.find("REQUEST")!=s.npos||word(s,"SENT"))return "SEND";
     return "STATE";
 }
 inline int run(const std::wstring& dir,const std::wstring& data,DWORD pid){

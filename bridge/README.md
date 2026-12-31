@@ -7,7 +7,7 @@ Open it and scan the QR code, or open the address it shows on your phone and ent
 | L | Live log in its own window |
 | P | New PIN, for one phone, 10 minutes |
 | I | Internet access on or off (off at first, remembered) |
-| T | QR code and links use port forwarding (normal) or Tailscale. Shown when Tailscale runs on this PC |
+| T | QR code and links use port forwarding (normal) or Tailscale, remembered. Shown when Tailscale runs on this PC |
 | U | Unpair all phones, and remove all friends |
 | Q | Quit |
 

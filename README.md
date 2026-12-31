@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/banner.webp" alt="Agii's Browser Menu. GTA VI in your browser and on your Flipper Zero"></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0-ff5aa8?style=for-the-badge&labelColor=160d2f" alt="Version 1.0">
+  <img src="https://img.shields.io/badge/version-1.0.1-ff5aa8?style=for-the-badge&labelColor=160d2f" alt="Version 1.0.1">
   <img src="https://img.shields.io/badge/GTA_VI-story_mode-3fe0e8?style=for-the-badge&labelColor=160d2f" alt="GTA VI story mode">
   <img src="https://img.shields.io/badge/Flipper_Zero-optional-ff8e1a?style=for-the-badge&labelColor=160d2f" alt="Flipper Zero optional">
   <img src="https://img.shields.io/badge/Windows-10_%7C_11-9a6bff?style=for-the-badge&labelColor=160d2f" alt="Windows 10 and 11">
@@ -88,7 +88,7 @@ Everything is in one zip. The PC part is all you need.
 
 **You need** GTA VI story mode, build 1.0.2.1, with [ViceHook](https://github.com/0x000NULL/vicehook) 0.33 or newer already working, on Windows 10 or 11.
 
-1. Download `AgiisBrowserMenu-1.0.zip` from [Releases](../../releases/latest), unzip it and close the game.
+1. Download `AgiisBrowserMenu-1.0.1.zip` from [Releases](../../releases/latest), unzip it and close the game.
 2. Copy what is inside `mods` to your own `mods` folder, the one with `ViceHook.dll`.
 3. Open `AgiisBrowserMenu\ViceLink.exe`. If Windows asks about the firewall, allow **private networks** only.
 4. Scan the QR code with a phone on the same Wi-Fi, or type the address and PIN. On the gaming PC, open `http://localhost:8765`.
@@ -185,6 +185,10 @@ python bridge/check.py C:/abm/pc C:/abm/mod
 `CarLink` is the project's old internal name. It is still used inside the code.
 
 </details>
+
+## License
+
+Made by **Agnar**. Free to use, change and share under the [MIT License](LICENSE), as long as the license and copyright notice stay with it. The parts from other projects, listed below, keep their own licenses.
 
 ## Credits
 

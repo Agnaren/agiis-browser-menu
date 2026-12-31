@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1
+
+- Falling over from Trip them, Clumsy and the throws no longer costs you health
+- The Garage works when you build it from a copy with Windows line endings
+- The Flipper stays connected and shows "Working..." while the game is busy with an action, such as Spawn guard
+- Headlights you turned on stay on when your phone goes to sleep
+- Turning internet access on keeps your choice of port forwarding or Tailscale
+- The live log shows the right status for "heartbeat=present"
+- The project has a license: MIT
+
 ## 1.0
 
 First release.

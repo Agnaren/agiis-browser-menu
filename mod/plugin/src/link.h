@@ -91,7 +91,10 @@ public:
     }
 
     bool phoneThere(uint64_t now) const {
-        if (!m_ || !m_->phones.load()) return false;
+        return m_ && m_->phones.load() && bridgeThere(now);
+    }
+    bool bridgeThere(uint64_t now) const {  // ViceLink is open, with or without a phone
+        if (!m_) return false;
         const uint64_t seen = m_->bridgeAlive.load();
         return seen && (seen > now || now - seen < ALIVE_MS);
     }

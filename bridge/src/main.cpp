@@ -259,10 +259,6 @@ int main(int argc,char** argv) {
             if(g_window && !live_log::launch(path))note="Could not open the live log window.";
             break;
         case 'i':
-            if(!server.port(true)){
-                wantTailscale=false;
-                WritePrivateProfileStringW(L"CarLink",L"tailscale",L"0",ini.c_str());
-            }
             internet(!server.port(true));
             auth.openPairing();  // rotate the one-use code on either mode change
             break;

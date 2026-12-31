@@ -15,7 +15,7 @@ body:
     attributes: {label: "On foot or in which vehicle?"}
   - type: input
     id: version
-    attributes: {label: Menu version, placeholder: "1.0"}
+    attributes: {label: Menu version, placeholder: "1.0.1"}
     validations: {required: true}
   - type: dropdown
     id: source
