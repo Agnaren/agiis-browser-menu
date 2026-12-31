@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09091a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Agii’s Menu">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="vice.css">
+<title>Agii’s Browser Menu · ViceLink</title>
+</head>
+<body>
+
+<svg hidden>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0H3Zm9-4 5-6M6 12h1m5-6v1m5 5h1"/><circle cx="12" cy="14" r="1"/></symbol>
+  <symbol id="i-engine" viewBox="0 0 24 24"><path d="M12 3v8M7 6.2a8 8 0 1 0 10 0"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></symbol>
+  <symbol id="i-hazard" viewBox="0 0 24 24"><path d="M12 4 21 20H3zM12 10l3.8 7H8.200z"/></symbol>
+  <symbol id="i-head" viewBox="0 0 24 24"><path d="M13 6c5 0 8 2.500 8 6s-3 6-8 6c1.300-4 1.300-8 0-12zM3 8l6 1M3 12h6M3 16l6-1"/></symbol>
+  <symbol id="i-beam" viewBox="0 0 24 24"><path d="M13 6c5 0 8 2.500 8 6s-3 6-8 6c1.300-4 1.300-8 0-12zM3 7.500h6M3 12h6M3 16.500h6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M11 5 4 12l7 7v-4h9V9h-9z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m13 5 7 7-7 7v-4H4V9h9z"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4l2-5.500A2 2 0 0 1 8 5h8a2 2 0 0 1 2 1.500l2 5.500v4zM4 12h16M6 16v2.500M18 16v2.500"/></symbol>
+  <symbol id="i-radio" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="m7 8 10-4M14 12h4M14 16h4"/><circle cx="8.500" cy="14" r="2.500"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><path d="M4 19V12l6-7h10v14zM4 13h16"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M20 7a5 5 0 0 1-6.700 5L7 18.500a2 2 0 0 1-3-3L10.500 9A5 5 0 0 1 17 4l-3 3 .5 2.500L17 10z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.500s6 6.500 6 10.500a6 6 0 0 1-12 0c0-4 6-10.500 6-10.500z"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M9 4v16M15 4v16M6 9l-3 3 3 3M18 9l3 3-3 3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M9 4v16M15 4v16M3 9l3 3-3 3M21 9l-3 3 3 3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.500 7-11.500a7 7 0 0 0-14 0C5 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+  <symbol id="i-show" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100"/><circle cx="12" cy="12" r="2.500"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500M8.500 11h5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.500h6L10 21l9-11h-6.500z"/></symbol>
+  <symbol id="i-jump" viewBox="0 0 24 24"><path d="M12 15V4M7.500 8.500 12 4l4.500 4.500M5 20h14"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 12.500-4.300L20 10M20 5v5h-5M19 14a7 7 0 0 1-12.500 2.300L4 14M4 19v-5h5"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M8.500 3.500h7l5 5v7l-5 5h-7l-5-5v-7zM9 12h6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4 2.400 5 5.600.7-4.100 3.800 1.100 5.500-5-2.700L7 19l1.100-5.500L4 9.700 9.600 9z"/></symbol>
+  <symbol id="i-boom" viewBox="0 0 24 24"><path d="m12 3 2 5 5-2-2 5 4 3-5 .5.500 5.500-4.500-3-4.500 3 .500-5.500L3 14l4-3-2-5 5 2z"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="3.500"/><path d="M5 20c0-4 3-6.500 7-6.500s7 2.500 7 6.500"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 2.500 3 13.500 0 16M12 4c-3 2.500-3 13.500 0 16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-troll" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.500"/><path d="M6.500 8 5 3.500l5 2M17.500 8 19 3.500l-5 2M8.500 15c1.500 2.500 5.500 2.500 7 0M9.300 11.500v.1M14.700 11.500v.1"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-fall" viewBox="0 0 24 24"><circle cx="18" cy="8" r="2.200"/><path d="m15.500 10-6 3.500L4 12M9.500 13.500 8 18l-4 1M13 12l2 4M3 21h18"/></symbol>
+  <symbol id="i-field" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.500"/><circle cx="12" cy="12" r="8" stroke-dasharray="4 3.200"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M5 10h14v10H5zM4 7h16v3H4zM12 7v13M12 7c-5 0-5-4-2.500-4S12 7 12 7s0-4 2.500-4S17 7 12 7"/></symbol>
+  <symbol id="i-quake" viewBox="0 0 24 24"><path d="M3 12h3l2-6 3 12 3-14 3 11 1.500-3H21"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1 .5-8A5 5 0 0 1 17 8a3.500 3.500 0 0 1 0 7zM8 18l-1 2.500M12 18l-1 2.500M16 18l-1 2.500"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.500A8 8 0 0 1 9.500 5a8 8 0 1 0 9.500 9.500z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5.500 5 10.500A5 5 0 0 1 7 13.500c0-2 1-3 2-4 .3 1.500 1 2 1.500 2C10 8 10.500 5 12 3z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.500C6 15.500 4 12.500 4 9.500a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3-2 6-8 10z"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><path d="M3.500 7h17v10h-17z"/><circle cx="12" cy="12" r="2.500"/></symbol>
+  <symbol id="i-roof" viewBox="0 0 24 24"><path d="M3 17v-3.500l3-1h12l3 1V17zM7 12.500 10 7h4M17 9.500a5 5 0 0 0-3-5M19.500 7.500 17 9.500l-2-2.500"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="17" r="3.500"/><path d="M12 13.500V4M7 4h10M9 9l3-2"/></symbol>
+  <symbol id="i-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5.500" r="2"/><path d="M12 7.500V20M8.500 11h7M4.500 13.500c0 4 3.500 6.500 7.500 6.500s7.500-2.500 7.500-6.500"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M12 3c1 0 1.500 1.500 1.500 3v3.500l7.500 4.500v2l-7.500-2v4l2.500 2v1.500l-4-1-4 1V20l2.500-2v-4L3 16v-2l7.500-4.500V6c0-1.500.5-3 1.500-3z"/></symbol>
+  <symbol id="i-heli" viewBox="0 0 24 24"><path d="M4 5h16M12 5v3M12 8c4.500 0 7 2.500 7 6h-9L3 10.500M10 14c0 2 1.500 3 3.500 3H17c1.500 0 2-1.500 2-3M9 20h11"/></symbol>
+  <symbol id="i-boat" viewBox="0 0 24 24"><path d="M3.500 14h17l-2.500 5H6zM6.500 14l1.500-5h6l3 5M11 9V5"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.500" cy="16" r="3.500"/><circle cx="18.500" cy="16" r="3.500"/><path d="M5.500 16 9 10h6l3.500 6M9 10l3 6 3-6M15 10l-1-3h3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.500 19 6v5.500c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+
+<main id="app" inert>
+  <header>
+    <div class="id">
+      <h1 id="carName">No vehicle</h1>
+      <p id="link"><i></i><span>Connecting</span></p>
+    </div>
+    <div class="health fuel" hidden><b id="fuel">–</b><span>Fuel</span></div>
+    <div class="health"><b id="health">–</b><span>Engine</span></div>
+    <div class="speed"><b id="speed">0</b><span id="unit">km/h</span></div>
+  </header>
+
+  <section id="stage" aria-label="Your vehicle">
+    <div id="vista" aria-hidden="true"></div>
+    <svg id="car" viewBox="0 0 300 420" role="group" aria-label="Car seen from above. Tap a part to open or close it.">
+      <defs>
+        <linearGradient id="gBeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff6d8" stop-opacity=".8"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>
+        <linearGradient id="gShade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#12001f" stop-opacity=".62"/><stop offset=".13" stop-color="#12001f" stop-opacity=".12"/><stop offset=".25" stop-color="#fff" stop-opacity=".4"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#12001f" stop-opacity=".06"/><stop offset=".85" stop-color="#12001f" stop-opacity=".2"/><stop offset="1" stop-color="#12001f" stop-opacity=".7"/></linearGradient>
+        <linearGradient id="gEnds" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#12001f" stop-opacity=".5"/><stop offset=".1" stop-color="#12001f" stop-opacity="0"/><stop offset=".9" stop-color="#12001f" stop-opacity="0"/><stop offset="1" stop-color="#12001f" stop-opacity=".55"/></linearGradient>
+        <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8399dc"/><stop offset=".45" stop-color="#241643"/><stop offset="1" stop-color="#080c22"/></linearGradient>
+        <radialGradient id="gUnder"><stop offset=".45" stop-color="var(--acc)" stop-opacity=".85"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gRed"><stop stop-color="#ff2a4d"/><stop offset="1" stop-color="#ff2a4d" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gBlue"><stop stop-color="#3f7bff"/><stop offset="1" stop-color="#3f7bff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g class="road">
+        <path class="lane" d="M6-300V800M294-300V800"/>
+        <path class="markers" d="M19-300V800M281-300V800"/><path class="edge a" d="M12-300V800"/><path class="edge b" d="M288-300V800"/><path class="dash" d="M38-300V800M262-300V800"/></g>
+      <g class="sea"><path class="dash" d="M30-300V800M75-280V800M225-310V800M270-290V800"/></g>
+      <g class="sky"><path class="dash" d="M40-300V800M262-260V800M96-330V800M206-280V800"/></g>
+      <ellipse class="under" cx="150" cy="236" rx="108" ry="208" fill="url(#gUnder)"/>
+      <g class="beams"><path d="M102 86 58-40H146L126 74z" fill="url(#gBeam)"/><path d="M198 86 242-40H154L174 74z" fill="url(#gBeam)"/></g>
+      <g class="vapour" aria-hidden="true"><circle cx="114" cy="402" r="4"/><circle cx="186" cy="402" r="4"/></g>
+      <g id="ride">
+        <g class="k k-car">
+        <g fill="#0a0416"><rect x="86" y="102" width="16" height="44" rx="5"/><rect x="198" y="102" width="16" height="44" rx="5"/><rect x="85" y="328" width="16" height="46" rx="5"/><rect x="199" y="328" width="16" height="46" rx="5"/></g>
+        <path class="shield" d="M150 62C176 62 194 68 201 82 207 94 208 112 208 132 208 148 204 158 204 172L204 300C204 314 209 324 209 344 209 372 207 386 199 394 190 402 170 404 150 404 130 404 110 402 101 394 93 386 91 372 91 344 91 324 96 314 96 300L96 172C96 158 92 148 92 132 92 112 93 94 99 82 106 68 124 62 150 62Z"/>
+        <path class="paint" d="M150 62C176 62 194 68 201 82 207 94 208 112 208 132 208 148 204 158 204 172L204 300C204 314 209 324 209 344 209 372 207 386 199 394 190 402 170 404 150 404 130 404 110 402 101 394 93 386 91 372 91 344 91 324 96 314 96 300L96 172C96 158 92 148 92 132 92 112 93 94 99 82 106 68 124 62 150 62Z"/><path d="M150 62C176 62 194 68 201 82 207 94 208 112 208 132 208 148 204 158 204 172L204 300C204 314 209 324 209 344 209 372 207 386 199 394 190 402 170 404 150 404 130 404 110 402 101 394 93 386 91 372 91 344 91 324 96 314 96 300L96 172C96 158 92 148 92 132 92 112 93 94 99 82 106 68 124 62 150 62Z" fill="url(#gShade)"/><path d="M150 62C176 62 194 68 201 82 207 94 208 112 208 132 208 148 204 158 204 172L204 300C204 314 209 324 209 344 209 372 207 386 199 394 190 402 170 404 150 404 130 404 110 402 101 394 93 386 91 372 91 344 91 324 96 314 96 300L96 172C96 158 92 148 92 132 92 112 93 94 99 82 106 68 124 62 150 62Z" fill="url(#gEnds)"/>
+        <path class="cabin" d="M104 168h92v152h-92z"/>
+        <g class="seats"><rect x="122" y="208" width="24" height="36" rx="7"/><rect x="154" y="208" width="24" height="36" rx="7"/><rect x="120" y="262" width="60" height="32" rx="8"/></g>
+        <path d="M112 84C130 75 170 75 188 84L191 158C170 148 130 148 109 158Z" fill="#0e0620"/><rect x="128" y="96" width="44" height="40" rx="6" fill="#3d2d63"/><path d="M136 102v28M145 102v28M155 102v28M164 102v28" stroke="#9a86cc" stroke-width="3"/><rect x="115" y="104" width="10" height="18" rx="2" fill="#54427f"/><circle cx="180" cy="112" r="5" fill="#54427f"/>
+        <path d="M109 340C130 348 170 348 191 340L192 384C170 391 130 391 108 384Z" fill="#0e0620"/><rect x="122" y="352" width="56" height="28" rx="4" fill="#33244f"/>
+        <g class="lid hood"><path class="paint" d="M112 84C130 75 170 75 188 84L191 158C170 148 130 148 109 158Z"/><path d="M112 84C130 75 170 75 188 84L191 158C170 148 130 148 109 158Z" fill="url(#gShade)" opacity=".55"/><path d="M112 84C130 75 170 75 188 84L191 158C170 148 130 148 109 158ZM125 82 121 150M175 82 179 150" fill="none" stroke="#12001f" stroke-opacity=".38" stroke-width="1.500"/><path d="M137 92h9M154 92h9" stroke="#12001f" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/><path d="M124 88L119 149L114 142Z M176 88L181 149L186 142Z" fill="white" opacity=".32"/>
+        <path d="M130 119l-1 3h42l-1-3zm-1 5-1 3h44l-1-3zm-1 5-1 3h46l-1-3z" fill="#140c2b" opacity=".85"/></g>
+        <g class="lid trunk"><path class="paint" d="M109 340C130 348 170 348 191 340L192 384C170 391 130 391 108 384Z"/><path d="M109 340C130 348 170 348 191 340L192 384C170 391 130 391 108 384Z" fill="url(#gShade)" opacity=".55"/><path d="M109 340C130 348 170 348 191 340L192 384C170 391 130 391 108 384Z" fill="none" stroke="#12001f" stroke-opacity=".38" stroke-width="1.500"/></g>
+        <path class="glass" d="M107 164C130 152 170 152 193 164L181 200C165 194 135 194 119 200Z" fill="url(#gGlass)"/><path d="M122 161 136 157 143 194 129 197Z" fill="#fff" opacity=".16"/>
+        <g class="wipers" stroke="#07091b" stroke-width="1.6" stroke-linecap="round"><path d="M112 166L144 161"/><path d="M154 162L185 166"/></g>
+        <g class="top"><path class="glass" d="M119 300C135 305 165 305 181 300L191 334C170 342 130 342 109 334Z" fill="url(#gGlass)"/>
+        <path class="paint" d="M119 202C135 196 165 196 181 202L182 298C165 303 135 303 118 298Z"/><path d="M119 202C135 196 165 196 181 202L182 298C165 303 135 303 118 298Z" fill="url(#gShade)" opacity=".6"/>
+        <rect class="roofGlass" x="127" y="209" width="46" height="56" rx="9" fill="url(#gGlass)"/><path class="roofGlass" d="M134 212h12l-9 50h-6z" fill="#fff" opacity=".1"/>
+        <g class="fixedRoof" fill="none" stroke-width="1.5">
+          <path d="M124 211q26-9 52 0l1 77q-27 9-54 0z" stroke="#070825" opacity=".18"/>
+          <path d="M126 215v70M174 215v70" stroke="white" opacity=".17"/>
+        </g><g class="rack"><rect x="118" y="201" width="64" height="121" rx="6" class="paint"/><path d="M124 205v113m52-113v113M121 223h58m-58 70h58" stroke="#17142b" stroke-width="5"/><path d="M125 205v113m52-113v113M121 222h58m-58 70h58" stroke="#beb8da" stroke-width="1.3"/></g>
+        <g class="bed"><rect x="113" y="267" width="74" height="69" rx="6" class="paint"/><rect x="117" y="270" width="66" height="63" rx="4" fill="#161325"/><path d="M124 276v52m9-52v52m9-52v52m9-52v52m9-52v52m9-52v52m9-52v52" stroke="#3e3852" stroke-width="4"/></g>
+        </g>
+        <g class="wing"><path d="M116 386v-11m68 11v-11" stroke="#0d0b20" stroke-width="6"/><path d="M92 375Q150 386 208 375v12q-58 10-116 0Z" fill="#110d20" stroke="#ffffff70"/><path d="M99 379q51 10 102 0" stroke="#aca6cd" stroke-width="1.5" fill="none"/></g>
+        <g><g class="door" data-door="0" style="--oy:172px;--a:58deg"><path class="coupePanel paint" d="M96 170l8 2v119l-8 12Z"/><path class="coupePanel" d="M96 170l8 2v119l-8 12Z" fill="#000" opacity=".2"/><path class="coupePane" fill="url(#gGlass)" d="M104 176l14 28v78l-14 9Z"/><path class="win shortPanel" data-win="0" d="M104 176l14 28v38h-14z" fill="url(#gGlass)"/><path class="paint shortPanel" d="M96 170l8 2v70h-9z"/><path class="shortPanel" d="M96 170l8 2v70h-9z" fill="#000" opacity=".2"/><path class="paint" d="M95 180l-14 3q-3 6 2 9l12-3z"/><path d="M97 228v9" stroke="#fff" stroke-opacity=".55" stroke-width="2"/></g>
+        <g class="door" data-door="2" style="--oy:247px;--a:54deg"><path class="win" data-win="2" d="M104 246h14v50l-11 22h-3z" fill="url(#gGlass)"/><path class="paint" d="M95 246h9v68q-4 3-8 1z"/><path d="M95 246h9v68q-4 3-8 1z" fill="#000" opacity=".2"/><path d="M97 296v9" stroke="#fff" stroke-opacity=".55" stroke-width="2"/></g></g>
+        <g transform="translate(300) scale(-1 1)"><g class="door" data-door="1" style="--oy:172px;--a:58deg"><path class="coupePanel paint" d="M96 170l8 2v119l-8 12Z"/><path class="coupePanel" d="M96 170l8 2v119l-8 12Z" fill="#000" opacity=".2"/><path class="coupePane" fill="url(#gGlass)" d="M104 176l14 28v78l-14 9Z"/><path class="win shortPanel" data-win="1" d="M104 176l14 28v38h-14z" fill="url(#gGlass)"/><path class="paint shortPanel" d="M96 170l8 2v70h-9z"/><path class="shortPanel" d="M96 170l8 2v70h-9z" fill="#000" opacity=".2"/><path class="paint" d="M95 180l-14 3q-3 6 2 9l12-3z"/><path d="M97 228v9" stroke="#fff" stroke-opacity=".55" stroke-width="2"/></g>
+        <g class="door" data-door="3" style="--oy:247px;--a:54deg"><path class="win" data-win="3" d="M104 246h14v50l-11 22h-3z" fill="url(#gGlass)"/><path class="paint" d="M95 246h9v68q-4 3-8 1z"/><path d="M95 246h9v68q-4 3-8 1z" fill="#000" opacity=".2"/><path d="M97 296v9" stroke="#fff" stroke-opacity=".55" stroke-width="2"/></g></g>
+        <path class="dirt" d="M150 62C176 62 194 68 201 82 207 94 208 112 208 132 208 148 204 158 204 172L204 300C204 314 209 324 209 344 209 372 207 386 199 394 190 402 170 404 150 404 130 404 110 402 101 394 93 386 91 372 91 344 91 324 96 314 96 300L96 172C96 158 92 148 92 132 92 112 93 94 99 82 106 68 124 62 150 62Z"/>
+        <g><path class="lamp" d="M100 92C103 80 112 73 126 70l1 6c-12 3-19 9-22 19z"/><path class="sig L" d="M96 104C96 94 98 87 103 81"/><path class="sig L" d="M95 374c0 8 2 14 7 18"/></g><g transform="translate(300) scale(-1 1)"><path class="lamp" d="M100 92C103 80 112 73 126 70l1 6c-12 3-19 9-22 19z"/><path class="sig R" d="M96 104C96 94 98 87 103 81"/><path class="sig R" d="M95 374c0 8 2 14 7 18"/></g>
+        <path class="back" d="M112 393l14 3M188 393l-14 3"/>
+        <path class="tail" d="M105 390C130 398 170 398 195 390L194 396C170 402 130 402 106 396Z"/>
+        </g>
+        <g class="k k-plane"><g class="wheels" fill="#0a0416" stroke="#8f84a8" stroke-width="3"><rect x="144" y="54" width="12" height="24" rx="5"/><rect x="106" y="236" width="12" height="26" rx="5"/><rect x="182" y="236" width="12" height="26" rx="5"/></g>
+          <path class="paint" d="M132 172 22 214Q14 218 16 228L17 236 132 232ZM168 172 278 214Q286 218 284 228L283 236 168 232Z"/><path d="M132 172 22 214Q14 218 16 228L17 236 132 232ZM168 172 278 214Q286 218 284 228L283 236 168 232Z" fill="url(#gShade)" opacity=".45"/><path class="paint" d="M145 344 92 366 92 380 146 378ZM155 344 208 366 208 380 154 378Z"/><path d="M145 344 92 366 92 380 146 378ZM155 344 208 366 208 380 154 378Z" fill="url(#gShade)" opacity=".45"/><path class="paint" d="M150 48C162 48 168 72 169 104L168 250C167 300 160 350 155 386L145 386C140 350 133 300 132 250L131 104C132 72 138 48 150 48Z"/><path d="M150 48C162 48 168 72 169 104L168 250C167 300 160 350 155 386L145 386C140 350 133 300 132 250L131 104C132 72 138 48 150 48Z" fill="url(#gShade)"/><path d="M22 230 128 226M278 230 172 226" stroke="#12001f" stroke-opacity=".35" stroke-width="2"/>
+          <path class="glass" d="M137 98C142 90 158 90 163 98L162 128C155 124 145 124 138 128Z" fill="url(#gGlass)"/><path d="M150 330V384" stroke="#12001f" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/><path class="spin prop" d="M116 48H184" stroke="#d9d0ee" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="48" r="6" fill="#3a2a5e"/>
+          <circle cx="20" cy="222" r="4.500" fill="#ff3355"/><circle cx="280" cy="222" r="4.500" fill="#5fe3ad"/></g>
+        <g class="k k-heli"><path d="M96 116V238M204 116V238M96 146H204M96 212H204" fill="none" stroke="#8f84a8" stroke-width="5" stroke-linecap="round"/><path class="paint" d="M150 92C176 92 192 120 192 160 192 200 176 226 162 236L157 372 143 372 138 236C124 226 108 200 108 160 108 120 124 92 150 92Z"/><path d="M150 92C176 92 192 120 192 160 192 200 176 226 162 236L157 372 143 372 138 236C124 226 108 200 108 160 108 120 124 92 150 92Z" fill="url(#gShade)"/>
+          <path class="glass" d="M150 100C169 100 182 120 184 148 168 158 132 158 116 148 118 120 131 100 150 100Z" fill="url(#gGlass)"/><path d="M150 102V152" stroke="#080312" stroke-width="3"/><path class="paint" d="M126 354H174V364H126Z"/><path class="spin tailrotor" d="M166 344V392" stroke="#d9d0ee" stroke-width="4" stroke-linecap="round"/>
+          <g class="spin rotor"><path d="M150 50V310M20 180H280" stroke="#d9d0ee" stroke-opacity=".85" stroke-width="7" stroke-linecap="round"/><circle cx="150" cy="180" r="10" fill="#3a2a5e"/></g></g>
+        <g class="k k-boat"><path class="wake" d="M112 384C104 420 92 450 78 480M188 384C196 420 208 450 222 480M150 386V480"/><path class="paint" d="M150 46C176 84 204 140 206 210L202 366Q200 380 186 382L114 382Q100 380 98 366L94 210C96 140 124 84 150 46Z"/><path d="M150 46C176 84 204 140 206 210L202 366Q200 380 186 382L114 382Q100 380 98 366L94 210C96 140 124 84 150 46Z" fill="url(#gShade)"/><path d="M150 84C168 114 188 158 190 212L187 356Q186 366 176 366L124 366Q114 366 113 356L110 212C112 158 132 114 150 84Z" fill="#2a1c49"/><path class="paint" d="M150 90C164 114 178 142 184 174H116C122 142 136 114 150 90Z"/>
+          <path class="glass" d="M116 184Q150 164 184 184L180 206Q150 190 120 206Z" fill="url(#gGlass)"/><g class="seats"><rect x="122" y="222" width="24" height="30" rx="7"/><rect x="154" y="222" width="24" height="30" rx="7"/><rect x="120" y="318" width="60" height="28" rx="8"/></g><rect x="134" y="378" width="32" height="20" rx="5" fill="#0e0620" stroke="#8f84a8" stroke-width="2"/>
+          <g class="hook"><circle cx="150" cy="140" r="17" fill="#09091a"/><path d="M150 131V150M144 137H156M141 143C141 149 146 151 150 151S159 149 159 143" fill="none" stroke="var(--second)" stroke-width="2.500" stroke-linecap="round"/></g></g>
+        <g class="k k-jetski"><path class="wake" d="M130 324C126 360 116 396 104 430M170 324C174 360 184 396 196 430"/><path class="paint" d="M150 106C166 126 180 158 181 200L178 306Q176 320 162 322L138 322Q124 320 122 306L119 200C120 158 134 126 150 106Z"/><path d="M150 106C166 126 180 158 181 200L178 306Q176 320 162 322L138 322Q124 320 122 306L119 200C120 158 134 126 150 106Z" fill="url(#gShade)"/><path d="M124 196 108 186M176 196 192 186M124 196H176" fill="none" stroke="#d9d0ee" stroke-width="6" stroke-linecap="round"/><path class="glass" d="M136 158Q150 148 164 158L168 184Q150 174 132 184Z" fill="url(#gGlass)"/><rect x="136" y="212" width="28" height="92" rx="13" fill="#1b1035"/></g>
+        <g class="k k-bike"><rect x="141" y="76" width="18" height="78" rx="9" fill="#0a0416" stroke="#54427f" stroke-width="2"/><rect x="139" y="300" width="22" height="84" rx="10" fill="#0a0416" stroke="#54427f" stroke-width="2"/>
+          <path class="paint" d="M150 130C163 132 172 150 173 176L168 236C164 262 164 300 162 336L138 336C136 300 136 262 132 236L127 176C128 150 137 132 150 130Z"/><path d="M150 130C163 132 172 150 173 176L168 236C164 262 164 300 162 336L138 336C136 300 136 262 132 236L127 176C128 150 137 132 150 130Z" fill="url(#gShade)"/><path d="M138 164 104 178M162 164 196 178" stroke="#d9d0ee" stroke-width="6" stroke-linecap="round"/><path d="M104 178 98 190M196 178 202 190" stroke="#1b1035" stroke-width="9" stroke-linecap="round"/><path d="M137 238Q150 228 163 238L159 322Q150 330 141 322Z" fill="#1b1035"/>
+          <circle class="lamp" cx="150" cy="134" r="9"/><path class="sig L" d="M126 146l-7 5"/><path class="sig R" d="M174 146l7 5"/><path class="sig L" d="M134 338l-8 4"/><path class="sig R" d="M166 338l8 4"/><path class="tail" d="M141 334H159V341H141Z"/></g>
+        <g class="k k-bicycle"><rect x="146" y="92" width="8" height="92" rx="4" fill="#0a0416" stroke="#8f84a8" stroke-width="2"/><rect x="146" y="262" width="8" height="92" rx="4" fill="#0a0416" stroke="#8f84a8" stroke-width="2"/><path class="paint" d="M146 150H154V312H146Z"/><path d="M116 164H184M116 164V178M184 164V178M134 240H166" fill="none" stroke="#d9d0ee" stroke-width="5" stroke-linecap="round"/><path d="M150 254C160 254 162 268 158 284L153 298H147L142 284C138 268 140 254 150 254Z" fill="#1b1035"/></g>
+        <g class="k k-quad"><g fill="#0a0416" stroke="#54427f" stroke-width="2"><rect x="84" y="104" width="34" height="62" rx="11"/><rect x="182" y="104" width="34" height="62" rx="11"/><rect x="80" y="282" width="38" height="68" rx="12"/><rect x="182" y="282" width="38" height="68" rx="12"/></g>
+          <path class="paint" d="M150 92C176 92 190 112 188 146L176 196 176 252 194 282C198 318 190 344 172 350H128C110 344 102 318 106 282L124 252 124 196 112 146C110 112 124 92 150 92Z"/><path d="M150 92C176 92 190 112 188 146L176 196 176 252 194 282C198 318 190 344 172 350H128C110 344 102 318 106 282L124 252 124 196 112 146C110 112 124 92 150 92Z" fill="url(#gShade)"/><path d="M136 182 104 194M164 182 196 194" stroke="#d9d0ee" stroke-width="6" stroke-linecap="round"/><rect x="135" y="204" width="30" height="104" rx="13" fill="#1b1035"/><path class="lamp" d="M122 104l14-6v10l-12 6zM178 104l-14-6v10l12 6z"/><path class="sig L" d="M112 118l-2 12"/><path class="sig R" d="M188 118l2 12"/><path class="tail" d="M124 342H140V349H128ZM176 342H160V349H172Z"/></g>
+        <g class="k k-train"><path d="M112-300V800M188-300V800" stroke="#8f84a8" stroke-width="5" opacity=".5"/><path class="paint" d="M150 40C184 40 200 62 200 96V430H100V96C100 62 116 40 150 40Z"/><path d="M150 40C184 40 200 62 200 96V430H100V96C100 62 116 40 150 40Z" fill="url(#gShade)"/><path class="glass" d="M112 92C118 70 134 60 150 60S182 70 188 92L184 118Q150 106 116 118Z" fill="url(#gGlass)"/><path d="M118 150H182V200H118ZM118 220H182V270H118ZM118 290H182V340H118Z" fill="#12001f" opacity=".28"/><path class="lamp" d="M112 76l12-12 5 6-12 13zM188 76l-12-12-5 6 12 13z"/></g>
+        <g class="cops"><circle cx="138" cy="240" r="26" fill="url(#gRed)"/><circle cx="162" cy="240" r="26" fill="url(#gBlue)"/></g>
+      </g>
+      <g class="hits">
+        <rect data-hit="4" x="103" y="70" width="94" height="90" rx="18"/>
+        <rect data-hit="0" x="34" y="166" width="82" height="78" rx="18"/>
+        <rect data-hit="1" x="184" y="166" width="82" height="78" rx="18"/>
+        <rect data-hit="2" x="34" y="246" width="82" height="78" rx="18"/>
+        <rect data-hit="3" x="184" y="246" width="82" height="78" rx="18"/>
+        <rect data-hit="5" x="103" y="328" width="94" height="78" rx="18"/>
+        <rect data-act="roof" x="118" y="198" width="64" height="126" rx="16" aria-label="Roof"/>
+        <rect data-act="gear" x="100" y="50" width="100" height="330" rx="30" aria-label="Wheels"/>
+        <rect data-act="anchor" x="96" y="60" width="108" height="320" rx="40" aria-label="Anchor"/>
+      </g>
+    </svg>
+    <p id="wanted" hidden></p>
+    <p id="note" role="status"></p>
+  </section>
+
+  <section id="side">
+    <div id="deck"><strong id="sectionName"></strong><div id="signal" aria-hidden="true"></div><div class="wordMark"><img data-mark alt=""><span>Vice<b>Link</b></span></div></div>
+    <div id="bar"><div id="subs" role="navigation" aria-label="Pages here"></div>
+      <input id="find" class="text" type="search" placeholder="Search all options" aria-label="Search all options" autocomplete="off" hidden>
+      <button id="searchButton" aria-label="Search all options" aria-expanded="false"></button></div>
+    <div id="panel" tabindex="-1"></div>
+    <div id="found" hidden></div>
+  </section>
+  <nav id="nav" aria-label="Menu"><div class="signature" role="img" aria-label="Agii’s Browser Menu">
+<svg viewBox="0 0 204 94" aria-hidden="true">
+<g transform="translate(5 19) rotate(-8 96 40) skewX(-10)" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 60Q38 12 70 0Q56 31 55 62M10 41Q46 32 79 32M99 32C97 16 66 43 73 51Q80 60 102 27C95 54 81 84 62 79C46 72 96 60 118 41M125 26Q106 63 134 41L147 26Q126 62 159 37M192 26C185 16 159 33 172 39C197 48 157 59 158 49M165 9L160 19"/>
+<path stroke-width="8" d="M131 12l2 -2M153 12l2 -2"/>
+<path fill="currentColor" stroke="none" d="M9 69Q106 48 197 68Q120 59 9 69M93 -9Q94 3 105 4Q94 5 93 17Q92 5 81 4Q92 3 93 -9"/>
+</g></svg><span>Browser Menu</span></div><div class="coast" aria-hidden="true"></div></nav>
+</main>
+
+<main id="guest" hidden></main>
+
+<section id="pair" class="done" aria-labelledby="pairTitle">
+  <form>
+    <div class="signature" role="img" aria-label="Agii’s Browser Menu">
+<svg viewBox="0 0 204 94" aria-hidden="true">
+<g transform="translate(5 19) rotate(-8 96 40) skewX(-10)" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 60Q38 12 70 0Q56 31 55 62M10 41Q46 32 79 32M99 32C97 16 66 43 73 51Q80 60 102 27C95 54 81 84 62 79C46 72 96 60 118 41M125 26Q106 63 134 41L147 26Q126 62 159 37M192 26C185 16 159 33 172 39C197 48 157 59 158 49M165 9L160 19"/>
+<path stroke-width="8" d="M131 12l2 -2M153 12l2 -2"/>
+<path fill="currentColor" stroke="none" d="M9 69Q106 48 197 68Q120 59 9 69M93 -9Q94 3 105 4Q94 5 93 17Q92 5 81 4Q92 3 93 -9"/>
+</g></svg><span>Browser Menu</span></div>
+    <h1 id="pairTitle">Pair with your PC</h1>
+    <p id="pairText">Enter the 6-digit PIN from the ViceLink window on your PC.</p>
+    <input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" aria-label="PIN" placeholder="000000" required>
+    <button class="primary">Pair device</button>
+    <p class="hint" id="pairHint" role="status"></p>
+  </form>
+</section>
+
+<div id="toast" role="alert"></div>
+<script src="net.js"></script>
+<script src="lists.js"></script>
+<script src="story.js"></script>
+<script src="player.js"></script>
+<script src="stats.js"></script>
+<script src="pages.js"></script>
+<script src="cars.js"></script>
+<script src="vice.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

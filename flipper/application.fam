@@ -1,0 +1,12 @@
+App(
+    appid="agii_live",
+    name="ViceLink Pocket",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="agii_live_app",
+    requires=["gui","storage","notification"],
+    stack_size=4096,
+    fap_category="Tools",
+    fap_version=(1,0),
+    fap_icon="vice.png",
+    fap_file_assets="assets",
+)

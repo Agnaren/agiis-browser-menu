@@ -1,0 +1,12 @@
+build/
+dist/
+__pycache__/
+*.pyc
+.vs/
+data/
+flipper/.vscode/
+flipper/.ufbt/
+*.log
+*.log.prev
+CarLink-data/
+settings.ini
